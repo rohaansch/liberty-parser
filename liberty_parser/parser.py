@@ -26,6 +26,9 @@ from typing import Any, Dict, List, Optional, Union
 from .utils import colored, warning
 
 
+_LIBERTY_NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
+
+
 # ---------------------------------------------------------------------------
 # Internal key-compression maps (keeps the stored dict compact)
 # ---------------------------------------------------------------------------
@@ -663,7 +666,7 @@ class LP:
         else:
             raise KeyError("Node has no 'value' or 'name' field to set.")
 
-        parts    = re.split(r"[\d\.e\-]+", new_lp.lib_dict[to_dct[key]])
+        parts    = _LIBERTY_NUMBER.split(new_lp.lib_dict[to_dct[key]])
         new_str  = ''
         for ndx, part in enumerate(parts):
             new_str += part
@@ -699,7 +702,7 @@ class LP:
             raise KeyError("Node has no 'value' or 'name' field to set.")
 
         flat  = [item for row in new_lu_matrix for item in row]
-        parts = re.split(r"[\d\.e\-]+", new_lp.lib_dict[to_dct[key]])
+        parts = _LIBERTY_NUMBER.split(new_lp.lib_dict[to_dct[key]])
         new_str = ''
         for ndx, part in enumerate(parts):
             new_str += part
